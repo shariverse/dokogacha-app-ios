@@ -271,6 +271,7 @@ body=$(gh pr view <番号> --json body -q .body) &&
 - **仮決めの値**: Remote Config を使わず、Swift（`DomainConstants`）と TypeScript（`functions/src/domain/constants.ts`）の定数にまとめた
 - **見た目**: 04 とプロトタイプが違うところは 04 に従った（無効のボタンの色・余白・文字の太さ・スタンプの線など）。04 の幅のある値は tokens.json の値
 - **画面**: S-14 は 03 の §3 に従ってヘッダーを残した。バナーの高さは 03 の目安 50pt ではなく、Google Mobile Ads 13 のアンカー型アダプティブバナー（約 115pt）。プロトタイプの強制解禁のトーストは出さない
+- **著作権表示**: 03 の S-15 の項目には無いが、公開リポジトリのコピーを第三者がストアに出すのを防ぐため、「利用規約・プライバシーポリシー・ライセンス・バージョン」のカードの下に `© 2026 Takumi Muraishi`（`AppCopyright.notice`。`LICENSE` の 1 行目と同じ年と名義）と、複製・改変・再配布ができないことの説明を出す（Issue #241）
 - **レア当選**: プロトタイプは丸めた % で比べるが、02 の §6.3 どおり丸める前の確率で比べる
 - **フォルダ**: 05 の §2 の `Features/Room/` の下に置くとした候補の詳細・メンバー・ルーム設定は、`Features/CandidateDetail/`・`Members/`・`RoomSettings/` に分けた
 - **経過時間**: 06 の §2 は Swift と TypeScript の両方に載せているが、サーバーで使わないので Swift だけ
