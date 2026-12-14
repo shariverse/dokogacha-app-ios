@@ -17,6 +17,7 @@ import UIKit
 /// - 利用規約・プライバシーポリシーは Web のページ（`DomainConstants.Web`）をアプリの中の Safari（`SFSafariViewController`）で開く
 /// - ライセンスは、同梱のフォントの OFL と主要なライブラリのライセンスの画面（`LicensesView`）を積む
 /// - バージョンはアプリの `CFBundleShortVersionString`（`CFBundleVersion`）を出す
+/// - そのカードの下に、著作権表示（`AppCopyright.notice`。訳さない）と、複製・改変・再配布ができないことの説明を出す
 /// - 「アカウントを削除」（赤文字）を押すと確認のダイアログを出し、「削除する」でアカウントを削除して S-01 に戻る（02 の §2.6 F-06）。
 ///   確認の文言は 02 の F-06 のとおりで、作成したルームが終了することを書き足す（02 の F-06「作成者だったルームは closed にする」）
 ///
@@ -46,6 +47,8 @@ struct SettingsView: View {
         static let licenses = "settings.licenses"
         /// 「バージョン」の行
         static let version = "settings.version"
+        /// 著作権表示（「バージョン」のカードの下）
+        static let copyright = "settings.copyright"
         /// 「アカウントを削除」の行
         static let deleteAccount = "settings.deleteAccount"
     }
@@ -109,7 +112,10 @@ struct SettingsView: View {
                         DGDashedLine()
                         notificationsRow
                     }
-                    aboutSection
+                    VStack(alignment: .leading, spacing: DGSpacing.s8) {
+                        aboutSection
+                        copyrightNotice
+                    }
                     SettingsSection {
                         deleteAccountRow
                     }
@@ -305,6 +311,21 @@ struct SettingsView: View {
             SettingsRow(title: Text("バージョン"), value: Text(verbatim: Self.appVersion))
                 .accessibilityIdentifier(Identifier.version)
         }
+    }
+
+    /// 「バージョン」のカードの下の著作権表示。表示（`AppCopyright.notice`）は訳さず、説明文と 1 つの要素として読む
+    private var copyrightNotice: some View {
+        VStack(alignment: .leading, spacing: DGSpacing.s4) {
+            Text(verbatim: AppCopyright.notice)
+            Text("このアプリのプログラム・絵・文章は、著作権で保護されています。許可なく複製・改変・再配布することはできません。")
+        }
+        .font(.dg(.bodyCaption))
+        .foregroundStyle(Color.dgTextSecondary)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, DGSpacing.cardPadding)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier(Identifier.copyright)
     }
 
     /// Web のページを開く行

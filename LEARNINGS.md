@@ -63,6 +63,7 @@
 - `scrollIntoView`（`app.swipeUp`）は画面の真ん中から送るので、ミディアムのシートではシートの外（後ろの画面）を送って空振りする。シートの中の要素は、先に `sheet.swipeUp()` でラージに広げるか、`tap()` の自動スクロールに任せる（`PlaceMapUITests`）。端からのスワイプで戻る操作も、iPad の中央のシートに届くよう、画面ではなくシートの中の要素の左端から動かす（2026-11-03）
 - `tap()` の自動スクロールは、下に固定したバー（`safeAreaInset`）を見ない。S-09 の入力欄が「候補に追加」のバーの裏にあると、真ん中を押してバーのボタンが押され、ひとことのないまま投稿してシートが閉じた（UI テストでも小さな地図の面を出すようにしてフォームが下にずれ、ミディアムではひとこと、ラージでもキーボードが出た後は参考 URL が裏に入った。失敗は次の操作で `postCandidate.screen` が見つからないとだけ出る）。
   シートを `sheet.swipeUp()` でラージに広げてから、`scrollIntoView(within: sheet, above: <バーのボタン>)` でシートの上の方から送って押す（キーボードが出ると画面の真ん中がバーに当たるので `app.swipeUp` は使わない。ミディアムのままシートの中をゆっくり送ってもラージに広がらなかった）（2026-11-03）
+- Xcode 26.6 と iOS 26.5 の Simulator では、Unit テストが「DTServiceHubClient failed to bless service hub」のあと進まず、テストの実行までつながらないことがある（ビルドと撮影モードは動く）。`DEVELOPER_DIR=/Applications/Xcode-27.1.app/Contents/Developer` と iOS 27.0 の Simulator で流すと通った（2026-12-15）
 
 ## 場所検索（MapKit）
 
