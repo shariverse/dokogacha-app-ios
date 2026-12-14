@@ -323,4 +323,9 @@ python3 -I Tools/make_municipalities.py <落とした .xlsx> > Dokogacha/Resourc
 
 ## License
 
-[MIT License](LICENSE)
+© 2026 Takumi Muraishi. All rights reserved. 詳しくは [LICENSE](LICENSE) を見てください。
+
+- リポジトリは開発の経過を読めるように public にしていますが、オープンソースではありません。ソースコード・backend・絵（アイコン・イラスト・デザイン）・App Store の掲載情報・仕様の資料の複製、改変、再配布、ストアへの提出は、書面での許可がない限りできません（GitHub の利用規約が認める閲覧と fork は除きます）
+- 「ドコガチャ」「Dokogacha」の名前とアイコンを、ほかのアプリに使うこともできません
+- 書体（Mochiy Pop One・Zen Maru Gothic。SIL Open Font License 1.1）・ライブラリのライセンス文（`Dokogacha/Resources/Licenses/`）・市区町村の一覧（PDL1.0。上の「同梱のデータ」）は第三者の素材で、それぞれのライセンスのままです（`Dokogacha/Resources/Fonts/`）
+- 2026 年 12 月 15 日にこの表示に替える前に公開した版（作成元のテンプレートの版を含む）は、MIT License のままです
